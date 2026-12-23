@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,67 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Tickets{% endblock %} | CampusFix</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #f4f7f6; color: #172e2b; font: 16px/1.5 system-ui, sans-serif; }
-        .wrap { width: min(1080px, 92%); margin: auto; }
-        .navbar { background: #103e36; padding: 16px 0; color: white; }
-        .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
-        .navbar-brand { margin-right: auto; color: white; font-size: 24px; font-weight: 700; letter-spacing: -1px; }
-        .navbar-brand span { color: #90e1bb; }
-        main { padding: 44px 0; }
-        h1 { font-size: 29px; font-weight: 650; letter-spacing: -.7px; margin: 0 0 22px; }
-        a { color: #116654; text-decoration: none; font-weight: 600; }
-        main a:hover { text-decoration: underline; }
-        .panel { background: white; border: 1px solid #dce5e1; border-radius: 14px; overflow-wrap: anywhere; }
-        .ticket-table { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 20px; white-space: nowrap; }
-        th { background: #eaf1ee; font-size: 14px; color: #49615b; padding-block: 14px; }
-        td { border-top: 1px solid #e2e9e6; }
-        td:first-child { white-space: normal; min-width: 225px; max-width: 400px; }
-        .priority { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; }
-        .high { color: #a92e26; background: #ffe9e6; }
-        .medium { color: #845300; background: #fff1ce; }
-        .low { color: #17664a; background: #dff5e9; }
-        .sheet { max-width: 720px; margin: auto; padding: clamp(20px, 4vw, 36px); }
-        .details { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; margin: 24px 0; }
-        dt { color: #526860; font-weight: 500; font-size: 14px; margin-bottom: 5px; }
-        dd { margin: 0; }
-        .login { max-width: 430px; margin-top: 5vh; }
-        .field { margin: 0 0 18px; }
-        label { display: block; font-weight: 600; margin-bottom: 6px; }
-        input:not([type=hidden]), select, textarea {
-            width: 100%; padding: 10px 12px; border: 1px solid #b9cbc5;
-            border-radius: 7px; background: white; color: inherit; font: inherit;
-        }
-        input:focus, select:focus, textarea:focus { outline: 2px solid #27876e; }
-        .errorlist { list-style: none; padding: 0; margin: 6px 0; color: #a92e26; }
-        .btn { border: 0; padding: 9px 18px; border-radius: 7px; font: inherit; font-weight: 600; cursor: pointer; transition: none; }
-        .action { color: white; background: #116654; }
-        .action:hover { background: #0c4a3d; color: white; text-decoration: none; }
-        .new { background: #a4eaca; color: #103e36; }
-        .new:hover { background: #c2f4da; }
-        .logout { color: white; background: transparent; border: 1px solid #739b91; }
-        .logout:hover { background: #20584c; color: white; }
-        @media (max-width: 560px) {
-            .bar { gap: 10px; }
-            .navbar-brand { width: 100%; }
-            .navbar .btn { font-size: 14px; padding: 8px 10px; }
-            .new { margin-right: auto; }
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'tickets/style.css' %}">
 </head>
 <body>
-    <nav class="navbar navbar-dark">
+    <nav class="navbar">
         <div class="wrap bar">
-            <a class="navbar-brand" href="{% url 'ticket_list' %}">Campus<span>Fix</span></a>
+            <a class="brand" href="{% url 'ticket_list' %}">
+                <svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M2 10 15 3l13 7v2H2zM6 15v10m6-10v10m6-10v10m6-10v10M3 27h24M1 30h28"/>
+                </svg>
+                CampusFix
+            </a>
             {% if user.is_authenticated %}
                 <a class="btn new" href="{% url 'ticket_create' %}">+ New Ticket</a>
-                <span>{{ user.username }}</span>
+                <span class="username">{{ user.username }}</span>
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
-                    <button type="submit" class="btn logout">Log out</button>
+                    <button type="submit" class="logout">Log out</button>
                 </form>
             {% endif %}
         </div>
