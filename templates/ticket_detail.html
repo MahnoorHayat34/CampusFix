@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ticket.title }}{% endblock %}
+
+{% block content %}
+<article class="panel sheet">
+    <h1>{{ ticket.title }}</h1>
+    <dl class="details">
+        <div>
+            <dt>Priority</dt>
+            <dd><span class="priority {{ ticket.priority|lower }}">{{ ticket.priority }}</span></dd>
+        </div>
+        <div>
+            <dt>Category</dt>
+            <dd>{{ ticket.category.name }}</dd>
+        </div>
+        <div>
+            <dt>Reporter</dt>
+            <dd>{{ ticket.reporter.username }}</dd>
+        </div>
+        <div>
+            <dt>Created</dt>
+            <dd>{{ ticket.created_at|date:"d M Y" }}</dd>
+        </div>
+    </dl>
+    <h2 class="h6">Description</h2>
+    <p>{{ ticket.description|linebreaksbr }}</p>
+    <div class="bar border-top pt-3 mt-4">
+        <a href="{% url 'ticket_list' %}">Back to tickets</a>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>All tickets</h1>
+<div class="panel ticket-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Category</th>
+                <th>Reporter</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in ticket_list %}
+            <tr>
+                <td><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></td>
+                <td><span class="priority {{ ticket.priority|lower }}">{{ ticket.priority }}</span></td>
+                <td>{{ ticket.category.name }}</td>
+                <td>{{ ticket.reporter.username }}</td>
+                <td>{{ ticket.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No tickets yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
