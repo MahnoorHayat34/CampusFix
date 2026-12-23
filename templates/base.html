@@ -32,12 +32,42 @@
         .details { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; margin: 24px 0; }
         dt { color: #526860; font-weight: 500; font-size: 14px; margin-bottom: 5px; }
         dd { margin: 0; }
+        .login { max-width: 430px; margin-top: 5vh; }
+        .field { margin: 0 0 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; }
+        input:not([type=hidden]), select, textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #b9cbc5;
+            border-radius: 7px; background: white; color: inherit; font: inherit;
+        }
+        input:focus, select:focus, textarea:focus { outline: 2px solid #27876e; }
+        .errorlist { list-style: none; padding: 0; margin: 6px 0; color: #a92e26; }
+        .btn { border: 0; padding: 9px 18px; border-radius: 7px; font: inherit; font-weight: 600; cursor: pointer; transition: none; }
+        .action { color: white; background: #116654; }
+        .action:hover { background: #0c4a3d; color: white; text-decoration: none; }
+        .new { background: #a4eaca; color: #103e36; }
+        .new:hover { background: #c2f4da; }
+        .logout { color: white; background: transparent; border: 1px solid #739b91; }
+        .logout:hover { background: #20584c; color: white; }
+        @media (max-width: 560px) {
+            .bar { gap: 10px; }
+            .navbar-brand { width: 100%; }
+            .navbar .btn { font-size: 14px; padding: 8px 10px; }
+            .new { margin-right: auto; }
+        }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-dark">
         <div class="wrap bar">
             <a class="navbar-brand" href="{% url 'ticket_list' %}">Campus<span>Fix</span></a>
+            {% if user.is_authenticated %}
+                <a class="btn new" href="{% url 'ticket_create' %}">+ New Ticket</a>
+                <span>{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn logout">Log out</button>
+                </form>
+            {% endif %}
         </div>
     </nav>
     <main class="wrap">

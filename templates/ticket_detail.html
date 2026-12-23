@@ -27,6 +27,9 @@
     <p>{{ ticket.description|linebreaksbr }}</p>
     <div class="bar border-top pt-3 mt-4">
         <a href="{% url 'ticket_list' %}">Back to tickets</a>
+        {% if user == ticket.reporter %}
+            <a class="btn action ms-auto" href="{% url 'ticket_edit' ticket.pk %}">Edit</a>
+        {% endif %}
     </div>
 </article>
 {% endblock %}
